@@ -52,6 +52,17 @@ function persistState() {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
 }
 
+if (typeof window === 'undefined' || typeof document === 'undefined') {
+  const message = [
+    'HelioFlow CRM is a browser-based single page app.',
+    'Open index.html in a browser or run `npx serve .` to preview locally.'
+  ].join(' ');
+  console.log(message);
+  if (typeof process !== 'undefined' && typeof process.exit === 'function') {
+    process.exit(0);
+  }
+}
+
 loadState();
 
 const root = document.getElementById('app');
