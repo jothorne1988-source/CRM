@@ -1,0 +1,385 @@
+:root {
+  --bg: #0b1c2c;
+  --panel: #0f2436;
+  --panel-alt: #123049;
+  --accent: #ffb347;
+  --accent-strong: #ff8b3d;
+  --text: #f8fbff;
+  --muted: #8fa3b8;
+  --success: #2cc090;
+  --danger: #ff5f5f;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 20px 60px rgba(11, 28, 44, 0.45);
+  font-family: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 179, 71, 0.25), transparent),
+    radial-gradient(circle at 80% 10%, rgba(255, 139, 61, 0.2), transparent),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.auth-card,
+.crm-shell {
+  width: min(1200px, 100%);
+  background: rgba(15, 36, 54, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.auth-card {
+  padding: 48px;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.auth-intro h1 {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.auth-intro p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.login-panel {
+  background: var(--panel);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-panel h2 {
+  margin: 0;
+}
+
+.login-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.login-panel input,
+.login-panel select {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 23, 35, 0.8);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.button-primary {
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #1a1a1a;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255, 179, 71, 0.35);
+}
+
+.button-ghost {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.crm-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  min-height: 760px;
+}
+
+.sidebar {
+  background: rgba(10, 23, 35, 0.7);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid var(--border);
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.user-card {
+  background: rgba(15, 36, 54, 0.8);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-card h3 {
+  margin: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 179, 71, 0.1);
+  color: var(--accent);
+}
+
+.segment-switch {
+  display: grid;
+  gap: 10px;
+}
+
+.segment-switch button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 36, 54, 0.7);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.segment-switch button.active {
+  background: rgba(255, 179, 71, 0.15);
+  color: var(--accent);
+  border-color: rgba(255, 179, 71, 0.35);
+}
+
+.main {
+  padding: 32px;
+  display: grid;
+  gap: 24px;
+  background: rgba(12, 28, 42, 0.65);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.metric-card {
+  background: rgba(10, 23, 35, 0.7);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--border);
+}
+
+.metric-card h3 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.metric-card small {
+  color: var(--muted);
+}
+
+.pipeline-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.pipeline-column {
+  background: rgba(10, 23, 35, 0.6);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  min-height: 260px;
+  display: grid;
+  gap: 16px;
+}
+
+.pipeline-column h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.job-card {
+  background: rgba(15, 36, 54, 0.8);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.job-card strong {
+  font-size: 16px;
+}
+
+.job-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.job-card select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(10, 23, 35, 0.8);
+  color: var(--text);
+}
+
+.split-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  background: rgba(10, 23, 35, 0.7);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--border);
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.map-frame {
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  border: none;
+}
+
+.panel textarea {
+  min-height: 160px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 23, 35, 0.8);
+  color: var(--text);
+  resize: vertical;
+}
+
+.chat-log {
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+}
+
+.chat-message {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 12px 16px;
+  line-height: 1.5;
+}
+
+.chat-message.ai {
+  border-left: 3px solid var(--accent);
+}
+
+.whatsapp-form {
+  display: grid;
+  gap: 12px;
+}
+
+.whatsapp-form input,
+.whatsapp-form textarea {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 23, 35, 0.8);
+  color: var(--text);
+}
+
+.whatsapp-form button {
+  justify-self: start;
+}
+
+.job-form {
+  display: grid;
+  gap: 16px;
+}
+
+.job-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.job-form input,
+.job-form select {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 23, 35, 0.8);
+  color: var(--text);
+}
+
+@media (max-width: 1024px) {
+  #app {
+    padding: 16px;
+  }
+
+  .crm-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
